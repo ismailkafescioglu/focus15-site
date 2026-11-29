@@ -209,6 +209,18 @@ export default function LocalAuthorities() {
               </div>
             ))}
           </div>
+          <p style={{ marginTop: 32, fontSize: "0.95rem" }}>
+            Founders you support can also read our{" "}
+            <a
+              href="https://4win.co.uk/guides"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ color: "var(--navy)", fontWeight: 600, textDecoration: "underline" }}
+            >
+              free guides on starting, testing and planning a business
+            </a>
+            .
+          </p>
         </div>
       </section>
 

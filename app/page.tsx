@@ -46,6 +46,9 @@ type Product = {
   // same-site link instead of "Visit {domain}" to an external URL.
   ctaLabel?: string;
   external?: boolean;
+  // An optional plain-text link under the main button, for pointing
+  // visitors at one specific page on the product's own site.
+  guide?: { intro: string; label: string; url: string };
 };
 
 // Each logo reproduces that product's own real brand mark where one exists
@@ -550,6 +553,11 @@ const PRODUCTS: Product[] = [
     visual: FOUR_W1N_VISUAL,
     domain: "4win.co.uk",
     url: "https://4win.co.uk",
+    guide: {
+      intro: "Not sure where to start?",
+      label: "Where to start with a business idea →",
+      url: "https://4win.co.uk/guides/where-to-start-with-a-business-idea",
+    },
   },
   {
     id: "stratups",
@@ -713,6 +721,19 @@ function ProductSection({ product, isFirst }: { product: Product; isFirst: boole
             >
               {product.ctaLabel ?? `Visit ${product.domain}`}
             </a>
+          )}
+          {product.guide && (
+            <p style={{ marginTop: 14, fontSize: "0.95rem", color: "var(--ink-soft)" }}>
+              {product.guide.intro}{" "}
+              <a
+                href={product.guide.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ color: "var(--navy)", fontWeight: 600, textDecoration: "underline" }}
+              >
+                {product.guide.label}
+              </a>
+            </p>
           )}
         </div>
       </Reveal>

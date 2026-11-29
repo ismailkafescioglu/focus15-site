@@ -135,6 +135,16 @@ export default function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <a
+                  href="https://4win.co.uk/guides"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ fontSize: "0.92rem", fontWeight: 500, color: "var(--ink-soft)" }}
+                >
+                  Founder guides
+                </a>
+              </li>
             </ul>
           </div>
 
