@@ -216,8 +216,12 @@ const GROWTH_MATCH_LOGO = (
 // director), not a many-party marketplace, so the shape should read
 // differently. Grounded in the real checklist point right below it:
 // "Delivered personally by Focus15's own directors."
+//
+// The name is one long unbreakable word, so on a phone it shrinks with the
+// screen and wraps under the icon; at full size it was wider than the screen
+// and stretched the whole page sideways.
 const WORKSHOPS_LOGO = (
-  <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+  <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "center", gap: 16 }}>
     <div
       style={{
         width: 64,
@@ -234,7 +238,7 @@ const WORKSHOPS_LOGO = (
         <circle cx="25" cy="20" r="13" fill="#ffffff" opacity="0.75" />
       </svg>
     </div>
-    <span style={{ fontSize: "2.8rem", fontWeight: 800, color: "var(--navy)", letterSpacing: "-0.01em" }}>
+    <span style={{ fontSize: "clamp(1.2rem, 6.6vw, 2.8rem)", fontWeight: 800, color: "var(--navy)", letterSpacing: "-0.01em" }}>
       Workshops&amp;Sessions
     </span>
   </div>
@@ -289,6 +293,7 @@ function OutputCard({
         {name}
       </div>
       <div
+        className="output-tag"
         style={{
           fontSize: "0.95rem",
           fontWeight: 700,
@@ -646,6 +651,8 @@ function ProductSection({ product, isFirst }: { product: Product; isFirst: boole
             // the full 1120px, so its card row can be real-size instead of
             // squeezed into a 700px column.
             display: "grid",
+            // Never wider than the section, whatever is inside it.
+            gridTemplateColumns: "minmax(0, 1fr)",
             justifyItems: "center",
             gap: 24,
             textAlign: "center",
@@ -930,16 +937,24 @@ export default function Home() {
           .outputs-grid { grid-template-columns: repeat(3, 1fr) !important; }
           .workshops-grid { grid-template-columns: repeat(3, 1fr) !important; }
         }
-        @media (max-width: 460px) {
-          .outputs-grid { grid-template-columns: repeat(2, 1fr) !important; }
+        @media (max-width: 700px) {
+          .modules-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
         }
         @media (max-width: 620px) {
-          .modules-grid { grid-template-columns: repeat(2, 1fr) !important; }
+          .outputs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
           .workshops-grid { grid-template-columns: repeat(2, 1fr) !important; }
         }
         @media (max-width: 520px) {
           .pillars-grid { grid-template-columns: 1fr !important; }
           .workshops-grid { grid-template-columns: 1fr !important; }
+        }
+        /* Phones: the longest word on a card has to fit inside half the screen. */
+        @media (max-width: 460px) {
+          .outputs-grid .hover-card, .modules-grid .hover-card { padding-left: 0.4rem !important; padding-right: 0.4rem !important; }
+          .output-tag { font-size: 0.75rem !important; }
+        }
+        @media (max-width: 359px) {
+          .outputs-grid, .modules-grid { grid-template-columns: minmax(0, 1fr) !important; }
         }
       `}</style>
     </main>
