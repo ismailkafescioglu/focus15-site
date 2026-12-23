@@ -95,6 +95,18 @@ const PRODUCT_LOGOS = [
   },
 ];
 
+// A UK limited company must show these on its website. As registered at
+// Companies House; if the registered office changes, change it here.
+// The nowrap parts keep the street number and postcode from splitting on a phone.
+const nowrap = { whiteSpace: "nowrap" } as const;
+const COMPANY_DETAILS = (
+  <>
+    Focus15 Limited. Registered in England and Wales, company number 17047396. Registered office:{" "}
+    <span style={nowrap}>71-75 Shelton Street</span>, Covent Garden, London,{" "}
+    <span style={nowrap}>WC2H 9JQ</span>.
+  </>
+);
+
 export default function Footer() {
   const year = new Date().getFullYear();
 
@@ -200,6 +212,9 @@ export default function Footer() {
             </Link>
           </span>
         </div>
+        <p style={{ marginTop: 12, fontSize: "0.85rem", lineHeight: 1.6, color: "var(--ink-faint)" }}>
+          {COMPANY_DETAILS}
+        </p>
       </div>
 
       <style>{`
