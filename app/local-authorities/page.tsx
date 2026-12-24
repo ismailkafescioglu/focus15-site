@@ -149,13 +149,13 @@ export default function LocalAuthorities() {
           {STATS.map((s) => (
             <div key={s.label}>
               <div style={{ fontSize: "1.6rem", fontWeight: 700, color: "var(--navy)" }}>{s.value}</div>
-              <div style={{ fontSize: "1rem", color: "var(--ink-faint)", marginTop: 4 }}>{s.label}</div>
+              <div style={{ fontSize: "1rem", color: "var(--ink-soft)", marginTop: 4 }}>{s.label}</div>
             </div>
           ))}
         </div>
       </section>
 
-      <section style={{ padding: "24px 24px 64px", background: "var(--paper-tint)" }}>
+      <section style={{ padding: "64px 24px", background: "var(--paper-tint)" }}>
         <div className="container" style={{ maxWidth: 760, display: "grid", gap: 24 }}>
           <h2 style={{ fontSize: "1.4rem" }}>What we deliver</h2>
           <div className="deliverables-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 24 }}>
@@ -169,7 +169,7 @@ export default function LocalAuthorities() {
         </div>
       </section>
 
-      <section id="workshops" style={{ padding: "24px 24px 64px" }}>
+      <section id="workshops" style={{ padding: "64px 24px" }}>
         <div className="container" style={{ maxWidth: 760, display: "grid", gap: 20 }}>
           <h2 style={{ fontSize: "1.4rem" }}>The workshop bank</h2>
           <p>
@@ -224,7 +224,7 @@ export default function LocalAuthorities() {
         </div>
       </section>
 
-      <section style={{ padding: "24px 24px 96px", background: "var(--paper-tint)" }}>
+      <section style={{ padding: "64px 24px", background: "var(--paper-tint)" }}>
         <div className="container" style={{ maxWidth: 760 }}>
           <h2 style={{ fontSize: "1.4rem", marginBottom: 20 }}>
             Interested in bringing this programme to your community?
@@ -269,9 +269,6 @@ export default function LocalAuthorities() {
         }
         @media (max-width: 460px) {
           .workshop-categories-grid { grid-template-columns: 1fr !important; }
-        }
-        @media (max-width: 480px) {
-          .stats-grid { grid-template-columns: 1fr !important; }
         }
       `}</style>
     </main>
