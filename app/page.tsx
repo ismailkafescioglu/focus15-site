@@ -432,7 +432,7 @@ const WORKSHOPS = [
   },
   {
     name: "Branding",
-    description: "Naming, positioning, and a visual identity customers recognize.",
+    description: "Naming, positioning, and a visual identity customers recognise.",
   },
   {
     name: "Operations",
@@ -483,15 +483,14 @@ const WORKSHOPS_VISUAL = (
 
 // The real live headline is "One strategy. Six purpose-built outputs." —
 // Same one-card-called-out pattern (Pitch Deck stands out, the rest stay
-// white) as 4win.co.uk — see OutputCard above for why it's solid navy here
-// rather than their tint. Funding Readiness Pack is left off this
-// homepage summary (still five real outputs, just not all six) to keep
-// this section from running long — the full six are on 4win.co.uk itself.
+// white) as 4win.co.uk. All seven reports 4W1N makes are shown here.
 const FOUR_W1N_OUTPUTS = [
   { name: "Business Plan", tag: "Traditional Format" },
   { name: "Marketing Strategy", tag: "Strategy & Plan" },
   { name: "Investor Teaser", tag: "One-Page Summary" },
   { name: "Startup Launch Plan", tag: "Getting Set Up" },
+  { name: "Funding Readiness Pack", tag: "For Lenders & Investors" },
+  { name: "Validation Report", tag: "Recorded Evidence" },
   { name: "Pitch Deck", tag: "Downloadable Slides", highlight: true },
 ];
 
@@ -500,8 +499,9 @@ const FOUR_W1N_VISUAL = (
     <div
       className="outputs-grid"
       style={{
-        display: "grid",
-        gridTemplateColumns: "repeat(5, 1fr)",
+        display: "flex",
+        flexWrap: "wrap",
+        justifyContent: "center",
         gap: 14,
       }}
     >
@@ -553,6 +553,7 @@ const PRODUCTS: Product[] = [
       "Your ideas, not AI's — AI only polishes your writing, never invents facts.",
       "Marketing, operations, funding, and legal — all built into your plan.",
       "Live market research — no separate search, no extra tab.",
+      "Test your idea with real people before you spend.",
       "No subscription, ever — come back later for less.",
     ],
     visual: FOUR_W1N_VISUAL,
@@ -574,6 +575,7 @@ const PRODUCTS: Product[] = [
       "Start with one module — upgrade to the full plan later without paying for it twice.",
       "Commercial Strategy becomes a Marketing Action Plan — dated, budgeted, tracked.",
       "Financial Plan tracks real actuals against forecast, automatically.",
+      "See how strong your plan is, and what to fix first.",
       "AI helps every step of the way — polishing your writing, never inventing facts.",
     ],
     visual: STRATUPS_VISUAL,
@@ -589,8 +591,10 @@ const PRODUCTS: Product[] = [
     points: [
       "Free to join — no card, no commitment",
       "One Growth Map scores your business, matches funders, and guides your support",
+      "Know your next step, with suggestions written for your business",
       "No pitch deck required — funders match against your data, ranked by fit percentage",
       "Choose your support — a Growth Partner, specialists, or one-off help, as you need it",
+      "Find experts and suppliers when you need them",
     ],
     visual: GROWTH_MATCH_VISUAL,
     domain: "growth-match.com",
@@ -620,6 +624,17 @@ const PRODUCTS: Product[] = [
   },
 ];
 
+const CTA_STYLE = {
+  marginTop: 8,
+  background: "var(--navy)",
+  color: "var(--paper)",
+  fontWeight: 700,
+  fontSize: "1rem",
+  padding: "15px 34px",
+  borderRadius: 6,
+  transition: "transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease",
+};
+
 function ProductSection({ product, isFirst }: { product: Product; isFirst: boolean }) {
   // Defaults to the light-blue tint so white cards (output cards, the
   // score badge) have something to contrast against. Stratups overrides
@@ -628,6 +643,101 @@ function ProductSection({ product, isFirst }: { product: Product; isFirst: boole
   // into the section the way it did before that card fill existed. A thin
   // top border on every section but the first marks where one product
   // ends and the next begins, now that the fill isn't a reliable signal.
+  //
+  // The first section peeks into the opening screen, so it is there from the
+  // start: waiting for a scroll left an empty blue block under the hero.
+  const content = (
+    <div
+      className="container"
+      style={{
+        // No maxWidth override here (the .container class already caps
+        // at 1120px) — the headline/paragraph/checklist each carry
+        // their own narrower maxWidth below so they stay readable,
+        // while product.visual (no maxWidth of its own) is free to use
+        // the full 1120px, so its card row can be real-size instead of
+        // squeezed into a 700px column.
+        display: "grid",
+        // Never wider than the section, whatever is inside it.
+        gridTemplateColumns: "minmax(0, 1fr)",
+        justifyItems: "center",
+        gap: 24,
+        textAlign: "center",
+      }}
+    >
+      {product.logo}
+
+      <h2 style={{ fontSize: "clamp(1.4rem, 3vw, 2rem)", maxWidth: 800 }}>
+        {product.headline}
+      </h2>
+
+      {product.description && (
+        <p style={{ fontSize: "1.15rem", maxWidth: 720 }}>{product.description}</p>
+      )}
+
+      <ul
+        style={{
+          listStyle: "none",
+          display: "grid",
+          gap: 20,
+          textAlign: "left",
+          width: "100%",
+          maxWidth: 680,
+        }}
+      >
+        {product.points.map((pt) => (
+          <li key={pt} style={{ display: "flex", gap: 10, alignItems: "flex-start" }}>
+            <span style={{ color: "var(--navy)", fontWeight: 800, flexShrink: 0 }}>✓</span>
+            <span style={{ fontSize: "1.05rem", fontWeight: 500, color: "var(--ink)" }}>{pt}</span>
+          </li>
+        ))}
+      </ul>
+
+      {/* Extra margin here (beyond the grid's own 24px gap) — a
+          deliberate break between "why trust this" (the checklist
+          above) and "what you get" (the visual below), so the two
+          don't read as one continuous block. */}
+      <div style={{ width: "100%", marginTop: 20 }}>{product.visual}</div>
+
+      {product.external === false ? (
+        <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 12 }}>
+          <Link href="/contact" className="product-cta" style={CTA_STYLE}>
+            Talk to us
+          </Link>
+          <Link
+            href={product.url}
+            className="product-cta"
+            style={{ ...CTA_STYLE, background: "var(--paper)", color: "var(--navy)", boxShadow: "inset 0 0 0 2px var(--navy)" }}
+          >
+            {product.ctaLabel}
+          </Link>
+        </div>
+      ) : (
+        <a
+          href={product.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="product-cta"
+          style={CTA_STYLE}
+        >
+          {product.ctaLabel ?? `Visit ${product.domain}`}
+        </a>
+      )}
+      {product.guide && (
+        <p style={{ marginTop: 14, fontSize: "0.95rem", color: "var(--ink-soft)" }}>
+          {product.guide.intro}{" "}
+          <a
+            href={product.guide.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ color: "var(--navy)", fontWeight: 600, textDecoration: "underline" }}
+          >
+            {product.guide.label}
+          </a>
+        </p>
+      )}
+    </div>
+  );
+
   return (
     <section
       id={product.id}
@@ -640,110 +750,7 @@ function ProductSection({ product, isFirst }: { product: Product; isFirst: boole
         scrollMarginTop: 88,
       }}
     >
-      <Reveal>
-        <div
-          className="container"
-          style={{
-            // No maxWidth override here (the .container class already caps
-            // at 1120px) — the headline/paragraph/checklist each carry
-            // their own narrower maxWidth below so they stay readable,
-            // while product.visual (no maxWidth of its own) is free to use
-            // the full 1120px, so its card row can be real-size instead of
-            // squeezed into a 700px column.
-            display: "grid",
-            // Never wider than the section, whatever is inside it.
-            gridTemplateColumns: "minmax(0, 1fr)",
-            justifyItems: "center",
-            gap: 24,
-            textAlign: "center",
-          }}
-        >
-          {product.logo}
-
-          <h2 style={{ fontSize: "clamp(1.4rem, 3vw, 2rem)", maxWidth: 800 }}>
-            {product.headline}
-          </h2>
-
-          {product.description && (
-            <p style={{ fontSize: "1.15rem", maxWidth: 720 }}>{product.description}</p>
-          )}
-
-          <ul
-            style={{
-              listStyle: "none",
-              display: "grid",
-              gap: 20,
-              textAlign: "left",
-              width: "100%",
-              maxWidth: 680,
-            }}
-          >
-            {product.points.map((pt) => (
-              <li key={pt} style={{ display: "flex", gap: 10, alignItems: "flex-start" }}>
-                <span style={{ color: "var(--navy)", fontWeight: 800, flexShrink: 0 }}>✓</span>
-                <span style={{ fontSize: "1.05rem", fontWeight: 500, color: "var(--ink)" }}>{pt}</span>
-              </li>
-            ))}
-          </ul>
-
-          {/* Extra margin here (beyond the grid's own 24px gap) — a
-              deliberate break between "why trust this" (the checklist
-              above) and "what you get" (the visual below), so the two
-              don't read as one continuous block. */}
-          <div style={{ width: "100%", marginTop: 20 }}>{product.visual}</div>
-
-          {product.external === false ? (
-            <Link
-              href={product.url}
-              className="product-cta"
-              style={{
-                marginTop: 8,
-                background: "var(--navy)",
-                color: "var(--paper)",
-                fontWeight: 700,
-                fontSize: "1rem",
-                padding: "15px 34px",
-                borderRadius: 6,
-                transition: "transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease",
-              }}
-            >
-              {product.ctaLabel}
-            </Link>
-          ) : (
-            <a
-              href={product.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="product-cta"
-              style={{
-                marginTop: 8,
-                background: "var(--navy)",
-                color: "var(--paper)",
-                fontWeight: 700,
-                fontSize: "1rem",
-                padding: "15px 34px",
-                borderRadius: 6,
-                transition: "transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease",
-              }}
-            >
-              {product.ctaLabel ?? `Visit ${product.domain}`}
-            </a>
-          )}
-          {product.guide && (
-            <p style={{ marginTop: 14, fontSize: "0.95rem", color: "var(--ink-soft)" }}>
-              {product.guide.intro}{" "}
-              <a
-                href={product.guide.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{ color: "var(--navy)", fontWeight: 600, textDecoration: "underline" }}
-              >
-                {product.guide.label}
-              </a>
-            </p>
-          )}
-        </div>
-      </Reveal>
+      {isFirst ? content : <Reveal>{content}</Reveal>}
     </section>
   );
 }
@@ -933,15 +940,17 @@ export default function Home() {
         @media (prefers-reduced-motion: reduce) {
           .scroll-cue { animation: none; opacity: 1; }
         }
+        .outputs-grid > * { flex: 0 0 calc((100% - 42px) / 4); }
         @media (max-width: 900px) {
-          .outputs-grid { grid-template-columns: repeat(3, 1fr) !important; }
+          .outputs-grid > * { flex-basis: calc((100% - 28px) / 3); }
           .workshops-grid { grid-template-columns: repeat(3, 1fr) !important; }
         }
         @media (max-width: 700px) {
           .modules-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
         }
         @media (max-width: 620px) {
-          .outputs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+          .outputs-grid > * { flex-basis: calc((100% - 14px) / 2); }
+          .outputs-grid > :last-child { flex-basis: 100%; }
           .workshops-grid { grid-template-columns: repeat(2, 1fr) !important; }
         }
         @media (max-width: 520px) {
@@ -954,7 +963,8 @@ export default function Home() {
           .output-tag { font-size: 0.75rem !important; }
         }
         @media (max-width: 359px) {
-          .outputs-grid, .modules-grid { grid-template-columns: minmax(0, 1fr) !important; }
+          .outputs-grid > * { flex-basis: 100%; }
+          .modules-grid { grid-template-columns: minmax(0, 1fr) !important; }
         }
       `}</style>
     </main>

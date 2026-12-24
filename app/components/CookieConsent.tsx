@@ -72,7 +72,7 @@ export default function CookieConsent() {
             flexWrap: "wrap",
           }}
         >
-          <p style={{ fontSize: "0.9rem", margin: 0, maxWidth: 560 }}>
+          <p style={{ color: "var(--paper)", fontSize: "0.9rem", margin: 0, maxWidth: 560 }}>
             We use Google Analytics to understand overall site traffic. See
             our{" "}
             <a href="/privacy" style={{ color: "var(--paper)", textDecoration: "underline" }}>
