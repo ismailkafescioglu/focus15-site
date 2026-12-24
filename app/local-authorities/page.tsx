@@ -109,7 +109,7 @@ export default function LocalAuthorities() {
           </p>
           <div style={{ display: "flex", gap: 16, marginTop: 24, flexWrap: "wrap" }}>
             <a
-              href="/contact"
+              href="/contact?about=local-authority"
               className="la-btn la-btn-primary"
               style={{
                 background: "var(--navy)",
@@ -230,7 +230,7 @@ export default function LocalAuthorities() {
             Interested in bringing this programme to your community?
           </h2>
           <a
-            href="/contact"
+            href="/contact?about=local-authority"
             className="la-btn la-btn-primary"
             style={{
               display: "inline-block",

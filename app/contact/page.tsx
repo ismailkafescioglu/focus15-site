@@ -25,7 +25,7 @@ export default function Contact() {
       <section style={{ padding: "72px 24px 24px" }}>
         <div className="container" style={{ maxWidth: 620 }}>
           <h1 style={{ fontSize: "clamp(2rem, 4vw, 2.75rem)", letterSpacing: "-0.03em" }}>
-            Contact
+            Let&apos;s talk
           </h1>
           <p style={{ marginTop: 16, fontSize: "1.05rem" }}>
             Questions about a local authority programme, a product, or
